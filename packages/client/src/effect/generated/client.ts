@@ -252,6 +252,9 @@ import type {
   WorktreeRemoveOutput,
   WorktreeRefreshInput,
   WorktreeRefreshOutput,
+  OfficeListOutput,
+  OfficeCreateInput,
+  OfficeCreateOutput,
   VcsInitInput,
   VcsInitOutput,
   VcsGetInput,
@@ -1572,6 +1575,28 @@ const adaptGroupWorktree = (raw: RawClient["server.worktree"]) => ({
   refresh: EndpointWorktreeRefresh(raw),
 })
 
+const EndpointOfficeList = (raw: RawClient["server.office"]) => () =>
+  preserveEffect<OfficeListOutput>()(raw["office.list"]({}).pipe(Effect.mapError(mapClientError)))
+
+const EndpointOfficeCreate = (raw: RawClient["server.office"]) => (input: OfficeCreateInput) =>
+  preserveEffect<OfficeCreateOutput>()(
+    raw["office.create"]({
+      payload: {
+        name: input["name"],
+        description: input["description"],
+        statusMessage: input["statusMessage"],
+        avatar: input["avatar"],
+        system: input["system"],
+        directory: input["directory"],
+      },
+    }).pipe(Effect.mapError(mapClientError)),
+  )
+
+const adaptGroupOffice = (raw: RawClient["server.office"]) => ({
+  list: EndpointOfficeList(raw),
+  create: EndpointOfficeCreate(raw),
+})
+
 const EndpointVcsInit = (raw: RawClient["server.vcs"]) => (input?: VcsInitInput) =>
   preserveEffect<VcsInitOutput>()(
     raw["vcs.init"]({ query: { location: input?.["location"], provider: input?.["provider"] } }).pipe(
@@ -1711,6 +1736,7 @@ const adaptClient = (raw: RawClient) => ({
   shell: adaptGroupShell(raw["server.shell"]),
   reference: adaptGroupReference(raw["server.reference"]),
   worktree: adaptGroupWorktree(raw["server.worktree"]),
+  office: adaptGroupOffice(raw["server.office"]),
   vcs: adaptGroupVcs(raw["server.vcs"]),
   debug: adaptGroupDebug(raw["server.debug"]),
   migration: adaptGroupMigration(raw["server.migration"]),

@@ -41,6 +41,7 @@ export type TabRegions = {
 
 export type LayoutRoute =
   | { type: "home" }
+  | { type: "office" }
   | { type: "settings" }
   | { type: "connect" }
   | { type: "draft"; draftID: string }
@@ -50,6 +51,8 @@ export const currentRoute = (pathname: string, search: string): LayoutRoute => {
   const parts = pathname.split("/").filter(Boolean)
 
   if (parts.length === 0) return { type: "home" }
+
+  if (parts[0] === "office") return { type: "office" }
 
   if (parts[0] === "settings") return { type: "settings" }
 

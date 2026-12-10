@@ -291,6 +291,8 @@ export type PersistentPtyHandoff = { directory: string; instanceID: string; tick
 
 export type ReferenceGitSource = { type: "git"; repository: string; branch?: string }
 
+export type OfficeAgentID = string
+
 export type VcsBranch = { current?: string; default?: string }
 
 export type VcsBase = { name: string; ref: string; source: "reflog" | "default" }
@@ -857,6 +859,19 @@ export type FormMultiselectField1 = {
 }
 
 export type FormAnswer1 = { [x: string]: FormValue1 }
+
+export type OfficeAgentInfo = {
+  id: OfficeAgentID
+  agentID: AgentID
+  name: string
+  description?: string
+  statusMessage?: string
+  avatar?: string
+  system: string
+  homeSessionID: SessionID
+  directory: AbsolutePath
+  time: { created: number; updated: number }
+}
 
 export type VcsInfo = { provider?: string; branch: VcsBranch }
 
@@ -1733,6 +1748,15 @@ export type SkillUpdated = {
   created: number
   metadata?: { [x: string]: any }
   type: "skill.updated"
+  location?: LocationRef
+  data: {}
+}
+
+export type OfficeAgentUpdated = {
+  id: EventID
+  created: number
+  metadata?: { [x: string]: any }
+  type: "office.agent.updated"
   location?: LocationRef
   data: {}
 }
@@ -2670,6 +2694,7 @@ export type V2Event =
   | CommandUpdated
   | ConfigUpdated
   | SkillUpdated
+  | OfficeAgentUpdated
   | PtyCreated
   | PtyUpdated
   | PtyExited
@@ -2944,6 +2969,14 @@ export type WorktreeError = {
 }
 export const isWorktreeError = (value: unknown): value is WorktreeError =>
   typeof value === "object" && value !== null && "_tag" in value && value["_tag"] === "WorktreeError"
+
+export type OfficeAgentConflictError = {
+  readonly _tag: "OfficeAgentConflictError"
+  readonly agentID: string
+  readonly message: string
+}
+export const isOfficeAgentConflictError = (value: unknown): value is OfficeAgentConflictError =>
+  typeof value === "object" && value !== null && "_tag" in value && value["_tag"] === "OfficeAgentConflictError"
 
 export type VcsInitNotSupportedError = {
   readonly _tag: "VcsInitNotSupportedError"
@@ -5951,6 +5984,61 @@ export type WorktreeRemoveOutput = void
 export type WorktreeRefreshInput = { readonly projectID: { readonly projectID: string }["projectID"] }
 
 export type WorktreeRefreshOutput = void
+
+export type OfficeListOutput = Array<OfficeAgentInfo>
+
+export type OfficeCreateInput = {
+  readonly name: {
+    readonly name: string
+    readonly description?: string
+    readonly statusMessage?: string
+    readonly avatar?: string
+    readonly system?: string
+    readonly directory: string
+  }["name"]
+  readonly description?: {
+    readonly name: string
+    readonly description?: string
+    readonly statusMessage?: string
+    readonly avatar?: string
+    readonly system?: string
+    readonly directory: string
+  }["description"]
+  readonly statusMessage?: {
+    readonly name: string
+    readonly description?: string
+    readonly statusMessage?: string
+    readonly avatar?: string
+    readonly system?: string
+    readonly directory: string
+  }["statusMessage"]
+  readonly avatar?: {
+    readonly name: string
+    readonly description?: string
+    readonly statusMessage?: string
+    readonly avatar?: string
+    readonly system?: string
+    readonly directory: string
+  }["avatar"]
+  readonly system?: {
+    readonly name: string
+    readonly description?: string
+    readonly statusMessage?: string
+    readonly avatar?: string
+    readonly system?: string
+    readonly directory: string
+  }["system"]
+  readonly directory: {
+    readonly name: string
+    readonly description?: string
+    readonly statusMessage?: string
+    readonly avatar?: string
+    readonly system?: string
+    readonly directory: string
+  }["directory"]
+}
+
+export type OfficeCreateOutput = OfficeAgentInfo
 
 export type VcsInitInput = {
   readonly location?: {

@@ -250,6 +250,9 @@ import type {
   WorktreeRemoveOutput,
   WorktreeRefreshInput,
   WorktreeRefreshOutput,
+  OfficeListOutput,
+  OfficeCreateInput,
+  OfficeCreateOutput,
   VcsInitInput,
   VcsInitOutput,
   VcsGetInput,
@@ -2129,6 +2132,32 @@ export function make(options: ClientOptions) {
             successStatus: 204,
             declaredStatuses: [400, 401, 404],
             empty: true,
+          },
+          requestOptions,
+        ),
+    },
+    office: {
+      list: (requestOptions?: RequestOptions) =>
+        request<OfficeListOutput>(
+          { method: "GET", path: `/api/office/agent`, successStatus: 200, declaredStatuses: [400, 401], empty: false },
+          requestOptions,
+        ),
+      create: (input: OfficeCreateInput, requestOptions?: RequestOptions) =>
+        request<OfficeCreateOutput>(
+          {
+            method: "POST",
+            path: `/api/office/agent`,
+            body: {
+              name: input["name"],
+              description: input["description"],
+              statusMessage: input["statusMessage"],
+              avatar: input["avatar"],
+              system: input["system"],
+              directory: input["directory"],
+            },
+            successStatus: 200,
+            declaredStatuses: [400, 401, 409],
+            empty: false,
           },
           requestOptions,
         ),

@@ -38,6 +38,7 @@ import type { OpenCodeEvent } from "@opencode/protocol/groups/event"
 import type { Pty } from "@opencode/schema/pty"
 import type { Reference } from "@opencode/schema/reference"
 import type { Worktree } from "@opencode/schema/worktree"
+import type { OfficeAgent } from "@opencode/schema/office-agent"
 import type { Vcs } from "@opencode/schema/vcs"
 import type { WebSearch } from "@opencode/schema/websearch"
 import type { UsageLimits } from "@opencode/schema/usage-limits"
@@ -2215,6 +2216,25 @@ export interface WorktreeApi<E = never> {
   readonly refresh: WorktreeRefreshOperation<E>
 }
 
+export type OfficeListOutput = ReadonlyArray<OfficeAgent.Info>
+export type OfficeListOperation<E = never> = () => Effect.Effect<OfficeListOutput, E>
+
+export type OfficeCreateInput = {
+  readonly name: string
+  readonly description?: string | undefined
+  readonly statusMessage?: string | undefined
+  readonly avatar?: string | undefined
+  readonly system?: string | undefined
+  readonly directory: AbsolutePath
+}
+export type OfficeCreateOutput = OfficeAgent.Info
+export type OfficeCreateOperation<E = never> = (input: OfficeCreateInput) => Effect.Effect<OfficeCreateOutput, E>
+
+export interface OfficeApi<E = never> {
+  readonly list: OfficeListOperation<E>
+  readonly create: OfficeCreateOperation<E>
+}
+
 export type VcsInitInput = {
   readonly location?: { readonly directory?: string | undefined } | undefined
   readonly provider?: string | undefined
@@ -2383,6 +2403,7 @@ export interface AppApi<E = never> {
   readonly shell: ShellApi<E>
   readonly reference: ReferenceApi<E>
   readonly worktree: WorktreeApi<E>
+  readonly office: OfficeApi<E>
   readonly vcs: VcsApi<E>
   readonly debug: DebugApi<E>
   readonly migration: MigrationApi<E>

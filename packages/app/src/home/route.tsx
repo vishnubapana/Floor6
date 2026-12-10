@@ -56,6 +56,7 @@ export function Home() {
           class="flex"
           onOpenSettings={projects.utility.settings}
           onOpenHelp={projects.utility.help}
+          onOpenOffice={projects.utility.office}
           language={projects.copy.language}
         />
       </div>
