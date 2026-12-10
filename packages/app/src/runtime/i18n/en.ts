@@ -1047,6 +1047,23 @@ export const dict = {
   "workspace.delete.confirm": "Delete “{{name}}”?",
   "workspace.delete.location": "Location",
   "workspace.delete.button": "Delete worktree",
+
+  "office.title": "Floor6 office",
+  "office.subtitle": "Hire agents, then wake them when you need them.",
+  "office.floor.hint": "Click a desk to chat. Sleeping agents wake when you send a message.",
+  "office.desk.asleep": "Asleep",
+  "office.desk.awake": "Awake",
+  "office.desk.sleeping": "Sleeping at their desk…",
+  "office.desk.working": "Working on your request…",
+  "office.setup.prompt": "Describe the agent you want to hire. Their personality starts from your brief.",
+  "office.setup.placeholder": "A careful research librarian who prefers primary sources…",
+  "office.setup.hint": "Press ⌘ Enter to hire",
+  "office.setup.submit": "Hire agent",
+  "office.setup.creating": "Hiring…",
+  "office.setup.failed": "Could not hire agent",
+  "office.setup.needProject": "Open a project from Home before hiring an office agent.",
+  "command.office.open": "Open office",
+  "sidebar.office": "Office",
 }
 
 export default dict

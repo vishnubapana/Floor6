@@ -76,6 +76,7 @@ export type HomeProjectsViewProps = {
   onCloseProject: (server: ServerConnection.Any, directory: string) => void
   onOpenSettings: () => void
   onOpenHelp: () => void
+  onOpenOffice?: () => void
 }
 
 export function HomeProjectsView(props: HomeProjectsViewProps) {
@@ -304,6 +305,7 @@ function HomeProjectsPanel(props: HomeProjectsViewProps) {
         class="mb-8 mt-4 hidden shrink-0 lg:flex"
         onOpenSettings={props.onOpenSettings}
         onOpenHelp={props.onOpenHelp}
+        onOpenOffice={props.onOpenOffice}
         language={props.language}
       />
     </aside>
@@ -314,12 +316,25 @@ export function HomeUtilityNav(props: {
   class?: string
   onOpenSettings: () => void
   onOpenHelp: () => void
+  onOpenOffice?: () => void
   language: ReturnType<typeof useLanguage>
 }) {
   return (
     <div
       class={`${props.class ?? ""} min-w-0 flex-row justify-between gap-1 lg:flex-col lg:justify-start lg:pr-3 [&>button]:w-auto lg:[&>button]:w-full`}
     >
+      <Show when={props.onOpenOffice}>
+        {(onOpenOffice) => (
+          <HomeProjectNavButton
+            type="button"
+            class="text-v2-text-text-faint [&>[data-slot=icon-svg]]:text-v2-icon-icon-muted"
+            onClick={onOpenOffice()}
+          >
+            <Icon name="subagent" size="small" />
+            <span class={HOME_PROJECT_NAV_LABEL}>{props.language.t("sidebar.office")}</span>
+          </HomeProjectNavButton>
+        )}
+      </Show>
       <HomeProjectNavButton
         type="button"
         class="text-v2-text-text-faint [&>[data-slot=icon-svg]]:text-v2-icon-icon-muted"

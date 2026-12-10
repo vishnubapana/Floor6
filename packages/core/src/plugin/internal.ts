@@ -34,6 +34,8 @@ import { ConfigWebSearchPlugin } from "../config/plugin/websearch.js"
 import { ConfigWorktreePlugin } from "../config/plugin/worktree.js"
 import { Worktree } from "../worktree.js"
 import { WorktreeStrategies } from "../worktree/strategies.js"
+import { OfficeAgent } from "../office-agent.js"
+import { OfficeAgentPlugin } from "./office-agent.js"
 import { Bus } from "../bus.js"
 import { Environment } from "../environment/index.js"
 import { FileAccess } from "../file-access.js"
@@ -156,6 +158,7 @@ const services = [
   WellKnown.Service,
   Worktree.Service,
   WorktreeStrategies.Service,
+  OfficeAgent.Service,
 ] as const
 
 export type Requirements = Context.Service.Identifier<(typeof services)[number]>
@@ -210,6 +213,7 @@ export const requirements = LayerNode.group([
   WellKnown.node,
   Worktree.node,
   WorktreeStrategies.node,
+  OfficeAgent.node,
 ])
 
 export type InternalPlugin = Plugin<Requirements | Scope.Scope>
@@ -222,6 +226,7 @@ const pre = [
   WellKnownPlugin.Plugin,
   VcsGitPlugin.Plugin,
   AgentPlugin.Plugin,
+  OfficeAgentPlugin.Plugin,
   PlanPlugin.Plugin,
   CommandPlugin.Plugin,
   SkillPlugin.Plugin,
