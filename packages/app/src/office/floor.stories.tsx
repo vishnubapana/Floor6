@@ -52,6 +52,7 @@ export default {
 }
 
 export const SleepingAndAwake = {
+  globals: { theme: "dark" },
   render: () => {
     const [running] = createSignal(new Set(["ses_triage"]))
     const agents = fixtures.filter((agent) => agent.agentID !== "build")

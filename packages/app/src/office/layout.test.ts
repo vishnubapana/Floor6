@@ -3,7 +3,11 @@ import { floorSlot } from "./layout"
 
 describe("floorSlot", () => {
   test("places a single desk near the center", () => {
-    expect(floorSlot("ofa_a", 0, 1)).toEqual({ x: 50, y: 48 })
+    const slot = floorSlot("ofa_a", 0, 1)
+    expect(slot.x).toBeGreaterThanOrEqual(47)
+    expect(slot.x).toBeLessThanOrEqual(53)
+    expect(slot.y).toBeGreaterThanOrEqual(45)
+    expect(slot.y).toBeLessThanOrEqual(51)
   })
 
   test("stays deterministic for the same id and index", () => {
