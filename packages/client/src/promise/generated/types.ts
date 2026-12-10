@@ -293,6 +293,8 @@ export type ReferenceGitSource = { type: "git"; repository: string; branch?: str
 
 export type OfficeAgentID = string
 
+export type OfficeInboxRoute = "receptionist" | "explicit"
+
 export type VcsBranch = { current?: string; default?: string }
 
 export type VcsBase = { name: string; ref: string; source: "reflog" | "default" }
@@ -2468,6 +2470,14 @@ export type SessionsResponse = {
 
 export type SessionInboxInfo = SessionInboxUser | SessionInboxSynthetic | SessionInboxCompaction | SessionInboxMove
 
+export type OfficeInboxResult = {
+  officeAgentID: OfficeAgentID
+  agentID: AgentID
+  sessionID: SessionID
+  route: OfficeInboxRoute
+  inbox: SessionInboxUser
+}
+
 export type SessionMessageAssistant = {
   id: SessionMessageID
   metadata?: { [x: string]: JsonValue }
@@ -2977,6 +2987,23 @@ export type OfficeAgentConflictError = {
 }
 export const isOfficeAgentConflictError = (value: unknown): value is OfficeAgentConflictError =>
   typeof value === "object" && value !== null && "_tag" in value && value["_tag"] === "OfficeAgentConflictError"
+
+export type OfficeInboxEmptyError = {
+  readonly _tag: "OfficeInboxEmptyError"
+  readonly directory: string
+  readonly message: string
+}
+export const isOfficeInboxEmptyError = (value: unknown): value is OfficeInboxEmptyError =>
+  typeof value === "object" && value !== null && "_tag" in value && value["_tag"] === "OfficeInboxEmptyError"
+
+export type OfficeInboxAgentNotFoundError = {
+  readonly _tag: "OfficeInboxAgentNotFoundError"
+  readonly officeAgentID: string
+  readonly directory: string
+  readonly message: string
+}
+export const isOfficeInboxAgentNotFoundError = (value: unknown): value is OfficeInboxAgentNotFoundError =>
+  typeof value === "object" && value !== null && "_tag" in value && value["_tag"] === "OfficeInboxAgentNotFoundError"
 
 export type VcsInitNotSupportedError = {
   readonly _tag: "VcsInitNotSupportedError"
@@ -6039,6 +6066,241 @@ export type OfficeCreateInput = {
 }
 
 export type OfficeCreateOutput = OfficeAgentInfo
+
+export type OfficeInboxPromptInput = {
+  readonly directory: {
+    readonly directory: string
+    readonly officeAgentID?: string
+    readonly id?: string
+    readonly text: string
+    readonly files?: ReadonlyArray<{
+      readonly uri: string
+      readonly name?: string
+      readonly description?: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly agents?: ReadonlyArray<{
+      readonly name: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly skills?: ReadonlyArray<{
+      readonly id: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly metadata?: { readonly [x: string]: JsonValue }
+    readonly delivery?: "steer" | "queue"
+    readonly resume?: boolean
+  }["directory"]
+  readonly officeAgentID?: {
+    readonly directory: string
+    readonly officeAgentID?: string
+    readonly id?: string
+    readonly text: string
+    readonly files?: ReadonlyArray<{
+      readonly uri: string
+      readonly name?: string
+      readonly description?: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly agents?: ReadonlyArray<{
+      readonly name: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly skills?: ReadonlyArray<{
+      readonly id: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly metadata?: { readonly [x: string]: JsonValue }
+    readonly delivery?: "steer" | "queue"
+    readonly resume?: boolean
+  }["officeAgentID"]
+  readonly id?: {
+    readonly directory: string
+    readonly officeAgentID?: string
+    readonly id?: string
+    readonly text: string
+    readonly files?: ReadonlyArray<{
+      readonly uri: string
+      readonly name?: string
+      readonly description?: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly agents?: ReadonlyArray<{
+      readonly name: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly skills?: ReadonlyArray<{
+      readonly id: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly metadata?: { readonly [x: string]: JsonValue }
+    readonly delivery?: "steer" | "queue"
+    readonly resume?: boolean
+  }["id"]
+  readonly text: {
+    readonly directory: string
+    readonly officeAgentID?: string
+    readonly id?: string
+    readonly text: string
+    readonly files?: ReadonlyArray<{
+      readonly uri: string
+      readonly name?: string
+      readonly description?: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly agents?: ReadonlyArray<{
+      readonly name: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly skills?: ReadonlyArray<{
+      readonly id: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly metadata?: { readonly [x: string]: JsonValue }
+    readonly delivery?: "steer" | "queue"
+    readonly resume?: boolean
+  }["text"]
+  readonly files?: {
+    readonly directory: string
+    readonly officeAgentID?: string
+    readonly id?: string
+    readonly text: string
+    readonly files?: ReadonlyArray<{
+      readonly uri: string
+      readonly name?: string
+      readonly description?: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly agents?: ReadonlyArray<{
+      readonly name: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly skills?: ReadonlyArray<{
+      readonly id: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly metadata?: { readonly [x: string]: JsonValue }
+    readonly delivery?: "steer" | "queue"
+    readonly resume?: boolean
+  }["files"]
+  readonly agents?: {
+    readonly directory: string
+    readonly officeAgentID?: string
+    readonly id?: string
+    readonly text: string
+    readonly files?: ReadonlyArray<{
+      readonly uri: string
+      readonly name?: string
+      readonly description?: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly agents?: ReadonlyArray<{
+      readonly name: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly skills?: ReadonlyArray<{
+      readonly id: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly metadata?: { readonly [x: string]: JsonValue }
+    readonly delivery?: "steer" | "queue"
+    readonly resume?: boolean
+  }["agents"]
+  readonly skills?: {
+    readonly directory: string
+    readonly officeAgentID?: string
+    readonly id?: string
+    readonly text: string
+    readonly files?: ReadonlyArray<{
+      readonly uri: string
+      readonly name?: string
+      readonly description?: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly agents?: ReadonlyArray<{
+      readonly name: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly skills?: ReadonlyArray<{
+      readonly id: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly metadata?: { readonly [x: string]: JsonValue }
+    readonly delivery?: "steer" | "queue"
+    readonly resume?: boolean
+  }["skills"]
+  readonly metadata?: {
+    readonly directory: string
+    readonly officeAgentID?: string
+    readonly id?: string
+    readonly text: string
+    readonly files?: ReadonlyArray<{
+      readonly uri: string
+      readonly name?: string
+      readonly description?: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly agents?: ReadonlyArray<{
+      readonly name: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly skills?: ReadonlyArray<{
+      readonly id: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly metadata?: { readonly [x: string]: JsonValue }
+    readonly delivery?: "steer" | "queue"
+    readonly resume?: boolean
+  }["metadata"]
+  readonly delivery?: {
+    readonly directory: string
+    readonly officeAgentID?: string
+    readonly id?: string
+    readonly text: string
+    readonly files?: ReadonlyArray<{
+      readonly uri: string
+      readonly name?: string
+      readonly description?: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly agents?: ReadonlyArray<{
+      readonly name: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly skills?: ReadonlyArray<{
+      readonly id: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly metadata?: { readonly [x: string]: JsonValue }
+    readonly delivery?: "steer" | "queue"
+    readonly resume?: boolean
+  }["delivery"]
+  readonly resume?: {
+    readonly directory: string
+    readonly officeAgentID?: string
+    readonly id?: string
+    readonly text: string
+    readonly files?: ReadonlyArray<{
+      readonly uri: string
+      readonly name?: string
+      readonly description?: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly agents?: ReadonlyArray<{
+      readonly name: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly skills?: ReadonlyArray<{
+      readonly id: string
+      readonly mention?: { readonly start: number; readonly end: number; readonly text: string }
+    }>
+    readonly metadata?: { readonly [x: string]: JsonValue }
+    readonly delivery?: "steer" | "queue"
+    readonly resume?: boolean
+  }["resume"]
+}
+
+export type OfficeInboxPromptOutput = OfficeInboxResult
 
 export type VcsInitInput = {
   readonly location?: {

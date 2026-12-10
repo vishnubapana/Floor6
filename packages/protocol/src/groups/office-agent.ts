@@ -1,7 +1,10 @@
 import { OfficeAgent } from "@opencode/schema/office-agent"
+import { OfficeInbox } from "@opencode/schema/office-inbox"
 import { Agent } from "@opencode/schema/agent"
+import { AbsolutePath } from "@opencode/schema/schema"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/http-api"
+import { ConflictError, InvalidRequestError, LocationNotFoundError, SessionNotFoundError } from "../errors.js"
 
 export class OfficeAgentConflictError extends Schema.TaggedError<OfficeAgentConflictError>()(
   "OfficeAgentConflictError",
@@ -12,7 +15,27 @@ export class OfficeAgentConflictError extends Schema.TaggedError<OfficeAgentConf
   { httpApiStatus: 409 },
 ) {}
 
+export class OfficeInboxEmptyError extends Schema.TaggedError<OfficeInboxEmptyError>()(
+  "OfficeInboxEmptyError",
+  {
+    directory: AbsolutePath,
+    message: Schema.String,
+  },
+  { httpApiStatus: 404 },
+) {}
+
+export class OfficeInboxAgentNotFoundError extends Schema.TaggedError<OfficeInboxAgentNotFoundError>()(
+  "OfficeInboxAgentNotFoundError",
+  {
+    officeAgentID: OfficeAgent.ID,
+    directory: AbsolutePath,
+    message: Schema.String,
+  },
+  { httpApiStatus: 404 },
+) {}
+
 const root = "/api/office/agent"
+const inbox = "/api/office/inbox"
 
 export const OfficeAgentGroup = HttpApiGroup.make("server.office")
   .add(
@@ -40,9 +63,30 @@ export const OfficeAgentGroup = HttpApiGroup.make("server.office")
       }),
     ),
   )
+  .add(
+    HttpApiEndpoint.post("office.inbox.prompt", inbox, {
+      payload: OfficeInbox.Prompt,
+      success: OfficeInbox.Result,
+      error: [
+        OfficeInboxEmptyError,
+        OfficeInboxAgentNotFoundError,
+        SessionNotFoundError,
+        ConflictError,
+        InvalidRequestError,
+        LocationNotFoundError,
+      ],
+    }).annotateMerge(
+      OpenApi.annotations({
+        identifier: "office.inbox.prompt",
+        summary: "Triage office inbox prompt",
+        description:
+          "Route a main-chat prompt to the receptionist desk (or an explicit office agent), then admit it through Session.prompt without a second session_inbox.",
+      }),
+    ),
+  )
   .annotateMerge(
     OpenApi.annotations({
       title: "office",
-      description: "Floor6 office agent roster routes.",
+      description: "Floor6 office agent roster and inbox triage routes.",
     }),
   )
