@@ -39,6 +39,7 @@ import type { Pty } from "@opencode/schema/pty"
 import type { Reference } from "@opencode/schema/reference"
 import type { Worktree } from "@opencode/schema/worktree"
 import type { OfficeAgent } from "@opencode/schema/office-agent"
+import type { OfficeInbox } from "@opencode/schema/office-inbox"
 import type { Vcs } from "@opencode/schema/vcs"
 import type { WebSearch } from "@opencode/schema/websearch"
 import type { UsageLimits } from "@opencode/schema/usage-limits"
@@ -2230,9 +2231,27 @@ export type OfficeCreateInput = {
 export type OfficeCreateOutput = OfficeAgent.Info
 export type OfficeCreateOperation<E = never> = (input: OfficeCreateInput) => Effect.Effect<OfficeCreateOutput, E>
 
+export type OfficeInboxPromptInput = {
+  readonly directory: AbsolutePath
+  readonly officeAgentID?: OfficeAgent.ID | undefined
+  readonly id?: SessionMessage.ID | undefined
+  readonly text: string
+  readonly files?: ReadonlyArray<PromptInput.FileAttachment> | undefined
+  readonly agents?: ReadonlyArray<AgentAttachment> | undefined
+  readonly skills?: ReadonlyArray<PromptInput.SkillAttachment> | undefined
+  readonly metadata?: { readonly [x: string]: unknown } | undefined
+  readonly delivery?: SessionInbox.Delivery | undefined
+  readonly resume?: boolean | undefined
+}
+export type OfficeInboxPromptOutput = OfficeInbox.Result
+export type OfficeInboxPromptOperation<E = never> = (
+  input: OfficeInboxPromptInput,
+) => Effect.Effect<OfficeInboxPromptOutput, E>
+
 export interface OfficeApi<E = never> {
   readonly list: OfficeListOperation<E>
   readonly create: OfficeCreateOperation<E>
+  readonly inbox: { readonly prompt: OfficeInboxPromptOperation<E> }
 }
 
 export type VcsInitInput = {

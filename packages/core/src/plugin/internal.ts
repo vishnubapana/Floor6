@@ -35,6 +35,7 @@ import { ConfigWorktreePlugin } from "../config/plugin/worktree.js"
 import { Worktree } from "../worktree.js"
 import { WorktreeStrategies } from "../worktree/strategies.js"
 import { OfficeAgent } from "../office-agent.js"
+import { OfficeInbox } from "../office-inbox.js"
 import { OfficeAgentPlugin } from "./office-agent.js"
 import { Bus } from "../bus.js"
 import { Environment } from "../environment/index.js"
@@ -159,6 +160,7 @@ const services = [
   Worktree.Service,
   WorktreeStrategies.Service,
   OfficeAgent.Service,
+  OfficeInbox.Service,
 ] as const
 
 export type Requirements = Context.Service.Identifier<(typeof services)[number]>
@@ -214,6 +216,7 @@ export const requirements = LayerNode.group([
   Worktree.node,
   WorktreeStrategies.node,
   OfficeAgent.node,
+  OfficeInbox.node,
 ])
 
 export type InternalPlugin = Plugin<Requirements | Scope.Scope>

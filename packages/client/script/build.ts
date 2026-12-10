@@ -23,6 +23,7 @@ import { Plugin } from "@opencode/schema/plugin"
 import { Project } from "@opencode/schema/project"
 import { Worktree } from "@opencode/schema/worktree"
 import { OfficeAgent } from "@opencode/schema/office-agent"
+import { OfficeInbox } from "@opencode/schema/office-inbox"
 import { AgentAttachment, FileAttachment, Prompt, PromptMention } from "@opencode/schema/prompt"
 import { PromptInput } from "@opencode/schema/prompt-input"
 import { Provider } from "@opencode/schema/provider"
@@ -70,6 +71,7 @@ const effectTypeReferences = [
   ...namespaceTypes("Project", "@opencode/schema/project", Project),
   ...namespaceTypes("Worktree", "@opencode/schema/worktree", Worktree),
   ...namespaceTypes("OfficeAgent", "@opencode/schema/office-agent", OfficeAgent),
+  ...namespaceTypes("OfficeInbox", "@opencode/schema/office-inbox", OfficeInbox),
   ...namespaceTypes("PromptInput", "@opencode/schema/prompt-input", PromptInput),
   ...namespaceTypes("Provider", "@opencode/schema/provider", Provider),
   ...namespaceTypes("Pty", "@opencode/schema/pty", Pty),

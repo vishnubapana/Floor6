@@ -255,6 +255,8 @@ import type {
   OfficeListOutput,
   OfficeCreateInput,
   OfficeCreateOutput,
+  OfficeInboxPromptInput,
+  OfficeInboxPromptOutput,
   VcsInitInput,
   VcsInitOutput,
   VcsGetInput,
@@ -1592,9 +1594,28 @@ const EndpointOfficeCreate = (raw: RawClient["server.office"]) => (input: Office
     }).pipe(Effect.mapError(mapClientError)),
   )
 
+const EndpointOfficeInboxPrompt = (raw: RawClient["server.office"]) => (input: OfficeInboxPromptInput) =>
+  preserveEffect<OfficeInboxPromptOutput>()(
+    raw["office.inbox.prompt"]({
+      payload: {
+        directory: input["directory"],
+        officeAgentID: input["officeAgentID"],
+        id: input["id"],
+        text: input["text"],
+        files: input["files"],
+        agents: input["agents"],
+        skills: input["skills"],
+        metadata: input["metadata"],
+        delivery: input["delivery"],
+        resume: input["resume"],
+      },
+    }).pipe(Effect.mapError(mapClientError)),
+  )
+
 const adaptGroupOffice = (raw: RawClient["server.office"]) => ({
   list: EndpointOfficeList(raw),
   create: EndpointOfficeCreate(raw),
+  inbox: { prompt: EndpointOfficeInboxPrompt(raw) },
 })
 
 const EndpointVcsInit = (raw: RawClient["server.vcs"]) => (input?: VcsInitInput) =>
