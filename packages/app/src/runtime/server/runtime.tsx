@@ -203,7 +203,7 @@ function createServerController(
     current: () => {
       const route = currentRoute()
 
-      return route.type === "session" && route.server === connKey ? route.sessionId : undefined
+      return route?.type === "session" && route.server === connKey ? route.sessionId : undefined
     },
     keep: () =>
       tabs.store.flatMap((tab) =>
